@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connext Intelligence</title>
+<meta name="description" content="Software de inteligência de dados comerciais. A Connext Intelligence Platform unifica, enriquece e qualifica bases de leads com IA auditável.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: faixa única de 12 colunas com réguas finas, índices em mono e cantos retos; o herói é o fluxo fontes > motor de IA > funil. */
+:root{
+  --bg:#eef2f8; --surface:#ffffff; --line:#d3dcea; --text:#0c1524; --muted:#56657c;
+  --accent:#0a68c9; --violet:#6a4ce2; --grid:rgba(12,21,36,.045);
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac; --s6:#008a17; --s7:#6a4ce2; --s8:#ec4647;
+  --display:"Archivo","Inter",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --pad:clamp(16px,4vw,56px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --bg:#050912; --surface:#0b1220; --line:#1b2941; --text:#e9effb; --muted:#8798b4;
+  --accent:#45c4ff; --violet:#9887ef; --grid:rgba(120,160,220,.05);
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef; --s8:#eb6263;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#050912; --surface:#0b1220; --line:#1b2941; --text:#e9effb; --muted:#8798b4;
+  --accent:#45c4ff; --violet:#9887ef; --grid:rgba(120,160,220,.05);
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef; --s8:#eb6263;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:500;text-wrap:balance}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+.mono{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.rule{border-top:1px solid var(--line)}
+
+/* Navegação */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo{width:26px;height:26px;border-radius:7px;flex:none;position:relative;background:conic-gradient(from 210deg,var(--s1),var(--accent),var(--violet),var(--s1))}
+.logo::after{content:"";position:absolute;inset:7px;border-radius:2px;background:var(--bg)}
+.brand b{display:block;font:600 13px/1.1 var(--body);letter-spacing:.16em}
+.brand small{display:block;font:500 9.5px/1.3 var(--mono);letter-spacing:.24em;color:var(--muted)}
+.links{display:flex;gap:26px}
+.links a{font-size:14px;color:var(--muted)}
+.links a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:11px 18px;border:1px solid var(--text);font:500 14px/1 var(--body);white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.btn.solid{background:var(--text);color:var(--bg)}
+.btn.solid:hover{background:var(--accent);color:var(--bg)}
+.btn.sm{padding:9px 14px;font-size:13px}
+
+/* Herói */
+.hero{position:relative;border-bottom:1px solid var(--line);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:48px 48px}
+.hero .wrap{padding-top:clamp(40px,7vw,96px);padding-bottom:clamp(24px,3vw,40px)}
+.hero h1{font-size:clamp(40px,7.6vw,112px);line-height:.98;letter-spacing:-.035em;font-stretch:96%;max-width:13ch}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.herometa{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;margin-top:clamp(24px,3vw,40px);align-items:end}
+.herometa p{grid-column:1/7;font-size:clamp(16px,1.5vw,20px);color:var(--muted);max-width:56ch}
+.herometa .cta{grid-column:8/13;display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.flowhead{display:flex;justify-content:space-between;margin-top:clamp(28px,4vw,56px);padding-bottom:8px;border-bottom:1px solid var(--line)}
+.flowhead span b{color:var(--accent);font-weight:500;margin-right:8px}
+#flow{display:block;width:100%;height:auto;margin-top:8px}
+#flow .lane{fill:none;stroke:var(--line);stroke-width:1}
+#flow .src{fill:var(--bg);stroke:var(--muted);stroke-width:1.2}
+#flow .stage{fill:var(--bg);stroke:var(--accent);stroke-width:1.4}
+#flow .stage.off{stroke:var(--muted)}
+#flow text{font:500 11px var(--mono);letter-spacing:.06em;fill:var(--muted);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+#flow.v text{font-size:8.5px;letter-spacing:.02em}
+#flow text.strong{fill:var(--text)}
+#flow .core{fill:var(--bg);stroke:var(--line)}
+#flow .ring{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:2 7;opacity:.7}
+#flow .ring.a{stroke:var(--accent);stroke-dasharray:28 10 3 10;opacity:.9}
+#flow .syn{stroke:var(--accent);stroke-width:1;opacity:.2;animation:syn 2.8s ease-in-out infinite}
+#flow .neu{fill:var(--bg);stroke:var(--accent);stroke-width:1.4}
+#flow .neu.hot{fill:var(--accent);animation:hot 2.8s ease-in-out infinite}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 46s linear infinite}
+.spin.rev{animation-duration:28s;animation-direction:reverse}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 3.2s ease-in-out infinite}
+.pk{stroke:none}
+.c1{fill:var(--s1)}.c2{fill:var(--s2)}.c3{fill:var(--s3)}.c4{fill:var(--s4)}.c5{fill:var(--s5)}.c6{fill:var(--s6)}.c7{fill:var(--s7)}.c8{fill:var(--s8)}
+.ca{fill:var(--accent)}.cm{fill:var(--muted)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes syn{0%,100%{opacity:.14}50%{opacity:.85}}
+@keyframes hot{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+
+/* Faixa de termos */
+.ticker{border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap}
+.ticker div{display:inline-block;padding:14px 0;animation:tick 60s linear infinite}
+.ticker span{margin:0 22px}
+.ticker i{font-style:normal;color:var(--accent)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* Seções */
+section{border-bottom:1px solid var(--line)}
+.sec{padding-top:clamp(48px,7vw,104px);padding-bottom:clamp(48px,7vw,104px)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.eyebrow{grid-column:1/4}
+.eyebrow b{color:var(--accent);font-weight:500;margin-right:10px}
+.lead{grid-column:4/13;font:500 clamp(24px,3.3vw,48px)/1.14 var(--display);letter-spacing:-.02em;text-wrap:balance;max-width:24ch}
+.lead span{color:var(--muted)}
+.sechead{grid-column:4/13}
+.sechead h2{font-size:clamp(28px,3.6vw,52px);line-height:1.05;letter-spacing:-.025em;max-width:20ch}
+.sechead p{margin-top:16px;color:var(--muted);max-width:60ch}
+
+/* Produto */
+.product{grid-column:1/13;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;margin-top:clamp(28px,4vw,56px);border-top:1px solid var(--text);padding-top:20px}
+.product .idx{grid-column:1/4}
+.product .body{grid-column:4/9}
+.product h3{font-size:clamp(26px,3vw,44px);letter-spacing:-.02em;line-height:1.05}
+.product .body p{margin-top:14px;color:var(--muted);max-width:52ch}
+.product .body .btn{margin-top:22px}
+.product .facts{grid-column:9/13;display:flex;flex-direction:column}
+.product .facts div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.product .facts div:first-child{border-top:1px solid var(--line)}
+.product .facts span:last-child{text-align:right}
+.status{display:inline-flex;align-items:center;gap:8px}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--s3);animation:hot 2.4s ease-in-out infinite}
+.next{grid-column:1/13;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;margin-top:8px}
+
+/* Como funciona */
+.steps{grid-column:1/13;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(28px,4vw,56px);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.step{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.step .art{height:150px;display:flex;align-items:center}
+.step .art svg{width:100%;height:100%}
+.step h3{font-size:22px;letter-spacing:-.01em}
+.step p{font-size:14.5px;color:var(--muted)}
+.art .wire{fill:none;stroke-width:1.6;stroke-dasharray:3 9;animation:dash 1.6s linear infinite}
+.art .box{fill:var(--surface);stroke:var(--text);stroke-width:1.2}
+.art .thin{stroke:var(--line);stroke-width:1.2;fill:none}
+.art .rec{fill:var(--surface);stroke:var(--muted);stroke-width:1.2}
+.art .recl{stroke:var(--muted);stroke-width:1.6}
+.art .gold{fill:none;stroke:var(--accent);stroke-width:1.6}
+.m1{animation:m1 6s ease-in-out infinite}.m2{animation:m2 6s ease-in-out infinite}.m3{animation:m3 6s ease-in-out infinite}
+.halo{transform-box:fill-box;transform-origin:center;animation:halo 6s ease-in-out infinite}
+@keyframes dash{to{stroke-dashoffset:-24}}
+@keyframes m1{0%,15%,100%{transform:translate(0,0)}45%,85%{transform:translate(118px,42px)}}
+@keyframes m2{0%,15%,100%{transform:translate(0,0)}45%,85%{transform:translate(124px,-34px)}}
+@keyframes m3{0%,15%,100%{transform:translate(0,0)}45%,85%{transform:translate(52px,4px)}}
+@keyframes halo{0%,40%,100%{opacity:.25;transform:scale(.8)}55%,85%{opacity:1;transform:scale(1)}}
+.dqi{width:100%;display:flex;flex-direction:column;gap:9px}
+.dqi div{display:grid;grid-template-columns:116px 1fr;align-items:center;gap:10px;font:500 10.5px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.dqi i{display:block;height:8px;background:var(--line);position:relative;overflow:hidden}
+.dqi i::after{content:"";position:absolute;inset:0;background:var(--accent);transform-origin:left;transform:scaleX(var(--v));animation:fill 5s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes fill{0%,100%{transform:scaleX(calc(var(--v) - .22))}50%{transform:scaleX(var(--v))}}
+#funnel rect{fill:var(--accent);animation:hot 4.2s ease-in-out infinite}
+#funnel text{font:500 9px var(--mono);letter-spacing:.04em;fill:var(--muted)}
+
+/* Capacidades */
+.caps{grid-column:1/13;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px;margin-top:clamp(28px,4vw,56px);border-top:1px solid var(--text)}
+.cap{display:grid;grid-template-columns:46px 1fr;gap:4px 8px;padding:15px 0;border-bottom:1px solid var(--line);transition:padding-left .2s}
+.cap:hover{padding-left:8px}
+.cap:hover strong{color:var(--accent)}
+.cap .mono{grid-row:1/3;padding-top:4px}
+.cap strong{font:500 17px/1.3 var(--display)}
+.cap span.d{font-size:13.5px;color:var(--muted)}
+
+/* Conexões e governança */
+.two{grid-column:1/13;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;margin-top:clamp(28px,4vw,56px)}
+.conn{grid-column:1/6;border-top:1px solid var(--text)}
+.conn div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
+.conn strong{font:500 18px var(--display)}
+.conn span{font-size:13.5px;color:var(--muted);text-align:right}
+.gov{grid-column:7/13;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;border-top:1px solid var(--text);align-content:start}
+.gov div{padding:14px 0;border-bottom:1px solid var(--line)}
+.gov strong{display:block;font:500 17px/1.3 var(--display)}
+.gov span{font-size:13.5px;color:var(--muted)}
+.record{grid-column:4/13;margin-top:clamp(28px,4vw,48px);border:1px solid var(--line);background:var(--surface)}
+.record header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line)}
+.record pre{margin:0;padding:16px;font:400 13px/1.9 var(--mono);overflow-x:auto;position:relative}
+.record pre b{color:var(--muted);font-weight:400}
+.record pre em{font-style:normal;color:var(--accent)}
+.record pre u{text-decoration:none;display:inline-block;width:8px;height:15px;background:var(--accent);vertical-align:-2px;animation:blink 1.1s steps(1) infinite}
+.record .scan{position:absolute;left:0;right:0;top:16px;height:24.7px;background:color-mix(in srgb,var(--accent) 9%,transparent);animation:scan 8.4s steps(7) infinite;pointer-events:none}
+@keyframes blink{50%{opacity:0}}
+@keyframes scan{to{transform:translateY(172.9px)}}
+
+/* Chamada final e rodapé */
+.final h2{font-size:clamp(34px,6vw,88px);line-height:1;letter-spacing:-.035em;max-width:16ch}
+.bigcta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:clamp(28px,4vw,56px);border:1px solid var(--text)}
+.bigcta a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:clamp(20px,3vw,36px);font:500 clamp(20px,2.4vw,34px)/1.1 var(--display);letter-spacing:-.01em;transition:background .15s,color .15s}
+.bigcta a+a{border-left:1px solid var(--text)}
+.bigcta a:hover{background:var(--text);color:var(--bg)}
+.bigcta small{display:block;margin-top:8px;font:400 13px var(--mono);letter-spacing:.02em;color:var(--muted)}
+footer .wrap{padding-top:40px;padding-bottom:32px}
+.fcols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px}
+.fcols h4{margin:0 0 12px}
+.fcols a,.fcols p{display:block;font-size:14px;color:var(--muted);padding:3px 0}
+.fcols a:hover{color:var(--text)}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:40px;padding-top:16px;border-top:1px solid var(--line)}
+
+@media (max-width:980px){
+  .links{display:none}
+  .herometa p,.herometa .cta,.eyebrow,.lead,.sechead,.product .idx,.product .body,.product .facts,.conn,.gov,.record{grid-column:1/13}
+  .herometa .cta{justify-content:flex-start}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .caps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fcols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  .flowhead{display:none}
+  .steps,.caps,.gov,.bigcta{grid-template-columns:minmax(0,1fr)}
+  .bigcta a+a{border-left:0;border-top:1px solid var(--text)}
+  .nav .btn span{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Principal">
+  <div class="wrap">
+    <a class="brand" href="#topo" aria-label="Connext Intelligence, início"><span class="logo"></span><span><b>CONNEXT</b><small>INTELLIGENCE</small></span></a>
+    <div class="links">
+      <a href="#software">Software</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#capacidades">Capacidades</a>
+      <a href="#governanca">Governança</a>
+      <a href="#contato">Contato</a>
+    </div>
+    <a class="btn sm" href="https://plataforma.connextintelligence.com">Acessar <span>plataforma</span> ↗</a>
+  </div>
+</nav>
+
+<header class="hero" id="topo">
+  <div class="wrap">
+    <h1>Dados dispersos entram. <em>Decisões comerciais</em> saem.</h1>
+    <div class="herometa">
+      <p>A Connext Intelligence constrói software que recebe qualquer base de leads, resolve quem é quem, mede a qualidade de cada registro e classifica cada pessoa na etapa certa do funil, com IA que explica o que decidiu.</p>
+      <div class="cta">
+        <a class="btn solid" href="#contato">Solicitar demonstração →</a>
+        <a class="btn" href="#software">Conhecer o software</a>
+      </div>
+    </div>
+    <div class="flowhead mono" aria-hidden="true">
+      <span><b>/01</b>Fontes</span><span><b>/02</b>Motor de IA</span><span><b>/03</b>Funil comercial</span>
+    </div>
+    <svg id="flow" role="img" aria-label="Animação: registros de oito fontes convergem para o motor de IA e saem classificados nas etapas do funil comercial"></svg>
+  </div>
+</header>
+
+<div class="ticker mono" aria-hidden="true"><div id="tick"></div></div>
+
+<section>
+  <div class="wrap sec grid">
+    <div class="eyebrow mono"><b>/0.0</b>O que fazemos</div>
+    <p class="lead">Transformamos planilhas, CRMs e bancos desconectados em um perfil único por pessoa e por empresa. <span>Cada registro chega tratado, pontuado e com a origem de cada dado à vista.</span></p>
+  </div>
+</section>
+
+<section id="software">
+  <div class="wrap sec grid">
+    <div class="eyebrow mono"><b>/1.0</b>Nosso software</div>
+    <div class="sechead"><h2>Um produto em operação. Uma base para os próximos.</h2></div>
+    <article class="product">
+      <div class="idx mono">/1.1</div>
+      <div class="body">
+        <h3>Connext Intelligence Platform</h3>
+        <p>Plataforma multiempresa de ingestão, unificação, enriquecimento e qualificação de leads B2B e B2C. Uma única área de trabalho para a base inteira, do arquivo bruto ao lead pronto para o time comercial.</p>
+        <a class="btn solid" href="https://plataforma.connextintelligence.com">Acessar a plataforma ↗</a>
+      </div>
+      <div class="facts">
+        <div><span class="mono">Estado</span><span class="status">Em produção</span></div>
+        <div><span class="mono">Público</span><span>B2B e B2C</span></div>
+        <div><span class="mono">Modelo</span><span>Multiempresa</span></div>
+        <div><span class="mono">Entrada</span><span>Arquivos, API, CRM, SQL</span></div>
+        <div><span class="mono">Acesso</span><span>Restrito a usuários autorizados</span></div>
+      </div>
+    </article>
+    <div class="next mono"><span>/1.2</span><span>Próximos produtos em desenvolvimento</span></div>
+  </div>
+</section>
+
+<section id="como-funciona">
+  <div class="wrap sec grid">
+    <div class="eyebrow mono"><b>/2.0</b>Como funciona</div>
+    <div class="sechead"><h2>Quatro movimentos entre o dado bruto e a decisão.</h2></div>
+    <div class="steps">
+      <article class="step">
+        <div class="mono">/2.1</div>
+        <div class="art">
+          <svg viewBox="0 0 280 150" aria-hidden="true">
+            <path class="wire" style="stroke:var(--s1)" d="M6 22 C110 22 120 75 196 75"/>
+            <path class="wire" style="stroke:var(--s2);animation-duration:2.1s" d="M6 58 C100 58 130 75 196 75"/>
+            <path class="wire" style="stroke:var(--s3);animation-duration:1.3s" d="M6 94 C100 94 130 75 196 75"/>
+            <path class="wire" style="stroke:var(--s7);animation-duration:1.9s" d="M6 130 C110 130 120 75 196 75"/>
+            <rect class="box" x="196" y="38" width="72" height="20"/><rect class="box" x="196" y="65" width="72" height="20"/><rect class="box" x="196" y="92" width="72" height="20"/>
+            <circle class="ca pulse" cx="208" cy="48" r="3"/><circle class="ca pulse" style="animation-delay:.5s" cx="208" cy="75" r="3"/><circle class="ca pulse" style="animation-delay:1s" cx="208" cy="102" r="3"/>
+          </svg>
+        </div>
+        <h3>Ingestão</h3>
+        <p>Arquivos, webhook, Google Sheets, HubSpot, Salesforce e bancos SQL. A IA lê a estrutura, propõe o mapeamento de colunas e uma pessoa confirma antes de importar.</p>
+      </article>
+      <article class="step">
+        <div class="mono">/2.2</div>
+        <div class="art">
+          <svg viewBox="0 0 280 150" aria-hidden="true">
+            <circle class="gold halo" cx="208" cy="75" r="40"/>
+            <g class="m1"><rect class="rec" x="20" y="14" width="76" height="38"/><path class="recl" d="M30 28h36M30 39h52"/></g>
+            <g class="m2"><rect class="rec" x="14" y="90" width="76" height="38"/><path class="recl" d="M24 104h50M24 115h30"/></g>
+            <g class="m3"><rect class="rec" x="86" y="52" width="76" height="38"/><path class="recl" d="M96 66h28M96 77h46"/></g>
+          </svg>
+        </div>
+        <h3>Unificação</h3>
+        <p>Registros duplicados da mesma pessoa ou empresa viram um perfil mestre. Cada fusão fica registrada como decisão de identidade e pode ser revista.</p>
+      </article>
+      <article class="step">
+        <div class="mono">/2.3</div>
+        <div class="art">
+          <div class="dqi" aria-hidden="true">
+            <div>Validade<i style="--v:.92;--d:0s"></i></div>
+            <div>Completude<i style="--v:.74;--d:.4s"></i></div>
+            <div>Confiança<i style="--v:.83;--d:.8s"></i></div>
+            <div>Atualidade<i style="--v:.61;--d:1.2s"></i></div>
+            <div>Rastreabilidade<i style="--v:.97;--d:1.6s"></i></div>
+          </div>
+        </div>
+        <h3>Qualidade e enriquecimento</h3>
+        <p>Um índice de qualidade por dimensão mostra onde a base é confiável. Dados complementares entram com a origem registrada campo a campo.</p>
+      </article>
+      <article class="step">
+        <div class="mono">/2.4</div>
+        <div class="art"><svg id="funnel" viewBox="0 0 280 150" aria-hidden="true"></svg></div>
+        <h3>Qualificação</h3>
+        <p>Regras resolvem o que é conhecido. A IA decide o que é ambíguo e grava motivo e confiança. Oito etapas, de Novo a Cliente ou Descartado.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="capacidades">
+  <div class="wrap sec grid">
+    <div class="eyebrow mono"><b>/3.0</b>Capacidades</div>
+    <div class="sechead"><h2>Tudo o que a base precisa, em um só lugar.</h2><p>As áreas da Connext Intelligence Platform cobrem o ciclo completo do dado comercial.</p></div>
+    <div class="caps" id="caps"></div>
+  </div>
+</section>
+
+<section id="governanca">
+  <div class="wrap sec grid">
+    <div class="eyebrow mono"><b>/4.0</b>Conexões e governança</div>
+    <div class="sechead"><h2>Entra por onde o dado já está. Fica sob controle.</h2></div>
+    <div class="two">
+      <div class="conn">
+        <div><strong>Arquivos</strong><span>CSV e planilhas, com o original preservado</span></div>
+        <div><strong>Webhook e API</strong><span>Entrada em tempo real, chave por conector</span></div>
+        <div><strong>Google Sheets</strong><span>Leitura por conta de serviço</span></div>
+        <div><strong>HubSpot</strong><span>Sincronização incremental</span></div>
+        <div><strong>Salesforce</strong><span>Sincronização incremental</span></div>
+        <div><strong>PostgreSQL e MySQL</strong><span>Consultas somente leitura</span></div>
+      </div>
+      <div class="gov">
+        <div><strong>Papéis de acesso</strong><span>Administrador, Analista e Leitor, aplicados também no servidor.</span></div>
+        <div><strong>Credenciais cifradas</strong><span>Segredos das conexões guardados em cofre com AES-GCM.</span></div>
+        <div><strong>IA sem dados expostos</strong><span>Os modelos recebem amostras mascaradas e sinais comerciais, nunca o nome da pessoa.</span></div>
+        <div><strong>Decisões auditáveis</strong><span>Motivo, confiança e modelo gravados em cada classificação.</span></div>
+        <div><strong>Orçamento de IA</strong><span>Limite mensal por organização, com bloqueio automático.</span></div>
+        <div><strong>Privacidade</strong><span>Supressão, pedidos de titulares e trilha de auditoria.</span></div>
+      </div>
+    </div>
+    <div class="record">
+      <header class="mono"><span>Registro de decisão da IA</span><span>Exemplo ilustrativo</span></header>
+      <pre><span class="scan"></span><b>etapa        </b> <em>MQL</em>
+<b>motivo       </b> pediu proposta e ocupa cargo de decisão
+<b>confiança    </b> 0,86
+<b>sinais       </b> status de origem, última interação, observações
+<b>identificação</b> número interno no lugar do nome
+<b>revisão      </b> correção humana disponível no Lead 360
+<b>estado       </b> gravado <u></u></pre>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="contato">
+  <div class="wrap sec">
+    <div class="mono" style="margin-bottom:20px"><b style="color:var(--accent);font-weight:500;margin-right:10px">/5.0</b>Contato</div>
+    <h2>Sua base já tem as respostas. Falta lê-las.</h2>
+    <div class="bigcta">
+      <a href="mailto:contato@connextintelligence.com?subject=Demonstra%C3%A7%C3%A3o%20Connext%20Intelligence"><span>Solicitar demonstração<small>contato@connextintelligence.com</small></span><span aria-hidden="true">→</span></a>
+      <a href="https://plataforma.connextintelligence.com"><span>Acessar a plataforma<small>plataforma.connextintelligence.com</small></span><span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <div>
+        <a class="brand" href="#topo" style="padding:0"><span class="logo"></span><span><b style="color:var(--text)">CONNEXT</b><small>INTELLIGENCE</small></span></a>
+        <p style="margin-top:14px;max-width:34ch">Software de inteligência de dados comerciais. São Paulo, Brasil.</p>
+      </div>
+      <div><h4 class="mono">Software</h4><a href="#software">Connext Intelligence Platform</a><a href="#como-funciona">Como funciona</a><a href="#capacidades">Capacidades</a></div>
+      <div><h4 class="mono">Confiança</h4><a href="#governanca">Conexões</a><a href="#governanca">Governança e privacidade</a><a href="#governanca">IA auditável</a></div>
+      <div><h4 class="mono">Empresa</h4><a href="#contato">Contato</a><a href="https://plataforma.connextintelligence.com">Acesso de clientes ↗</a></div>
+    </div>
+    <div class="legal mono"><span>© 2026 Connext Intelligence</span><span>Todos os direitos reservados</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  function el(n,a,p,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;if(p)p.appendChild(e);return e}
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)');
+  var SOURCES=['CSV / XLSX','APIS','WEBHOOK','SHEETS','HUBSPOT','SALESFORCE','SQL','BASES LEGADAS'];
+  var STAGES=['NOVO','IDENTIFICADO','ENRIQUECIDO','MQL','SQL','EM NEGOCIAÇÃO','CLIENTE','DESCARTADO'];
+
+  /* Herói: fontes > motor de IA > etapas do funil. Horizontal em telas largas, vertical em telas estreitas. */
+  function buildFlow(v){
+    var svg=document.getElementById('flow');svg.textContent='';svg.setAttribute('class',v?'v':'');
+    var W=v?340:1200,H=v?560:500,cx=W/2,cy=v?272:250,R=v?50:72;
+    svg.setAttribute('viewBox',(v?'-14 0 368 ':'0 0 1200 ')+H);
+    var gL=el('g',{},svg),gP=el('g',{},svg),gN=el('g',{},svg);
+    function packets(id,n,cls,seed,r){
+      for(var k=0;k<n;k++){
+        var dur=(3.4+((seed*7+k*13)%17)/7).toFixed(2);
+        var c=el('circle',{r:r,'class':'pk '+(typeof cls==='function'?cls(k):cls)},gP);
+        var m=el('animateMotion',{dur:dur+'s',begin:'-'+(((seed*5+k*11)%29)/29*dur).toFixed(2)+'s',repeatCount:'indefinite'},c);
+        el('mpath',{href:'#'+id},m);
+      }
+    }
+    SOURCES.forEach(function(name,i){
+      var x=v?22+i*42.3:170,y=v?52:54+i*56,d=v
+        ?'M'+x+' '+y+' C'+x+' '+(y+120)+' '+cx+' '+(cy-150)+' '+cx+' '+cy
+        :'M'+x+' '+y+' C'+(x+210)+' '+y+' '+(cx-250)+' '+cy+' '+cx+' '+cy;
+      el('path',{id:'in'+i,d:d,'class':'lane'},gL);
+      packets('in'+i,v?2:3,function(k){return 'c'+((i*3+k*2)%8+1)},i+1,v?2.4:3.2);
+      el('rect',{x:x-5,y:y-5,width:10,height:10,'class':'src'},gN);
+      if(v)el('text',{x:x,y:y-(i%2?24:12),'text-anchor':'middle'},gN,name);
+      else el('text',{x:x-18,y:y+4,'text-anchor':'end'},gN,name);
+    });
+    STAGES.forEach(function(name,i){
+      var x=v?22+i*42.3:1030,y=v?500:54+i*56,off=i===7,d=v
+        ?'M'+cx+' '+cy+' C'+cx+' '+(cy+150)+' '+x+' '+(y-120)+' '+x+' '+y
+        :'M'+cx+' '+cy+' C'+(cx+250)+' '+cy+' '+(x-210)+' '+y+' '+x+' '+y;
+      el('path',{id:'out'+i,d:d,'class':'lane'},gL);
+      packets('out'+i,off?1:(i<3?3:2),off?'cm':'ca',i+3,v?2.4:3.2);
+      var c=el('circle',{cx:x,cy:y,r:v?4.5:6,'class':'stage pulse'+(off?' off':'')},gN);
+      c.style.animationDelay=(i*0.4)+'s';
+      if(v)el('text',{x:x,y:y+(i%2?30:17),'text-anchor':'middle','class':off?'':'strong'},gN,name);
+      else el('text',{x:x+18,y:y+4,'class':off?'':'strong'},gN,name);
+    });
+    var gC=el('g',{},svg);
+    el('circle',{cx:cx,cy:cy,r:R+30,'class':'ring spin'},gC);
+    el('circle',{cx:cx,cy:cy,r:R+15,'class':'ring a spin rev'},gC);
+    el('circle',{cx:cx,cy:cy,r:R,'class':'core'},gC);
+    var layers=[3,4,4,3],sx=R*0.36,sy=R*0.34,pts=[];
+    layers.forEach(function(n,l){pts.push([]);for(var j=0;j<n;j++){
+      var a=(l-(layers.length-1)/2)*sx,b=(j-(n-1)/2)*sy;
+      pts[l].push(v?[cx+b,cy+a]:[cx+a,cy+b]);}});
+    for(var l=0;l<pts.length-1;l++)pts[l].forEach(function(p,a){pts[l+1].forEach(function(q,b){
+      var s=el('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],'class':'syn'},gC);
+      s.style.animationDelay=(-((l*5+a*3+b*7)%14)/5)+'s';});});
+    pts.forEach(function(L,l){L.forEach(function(p,j){
+      var n=el('circle',{cx:p[0],cy:p[1],r:v?2.6:3.6,'class':'neu'+((l+j)%2?' hot':'')},gC);
+      n.style.animationDelay=(-((l*3+j*4)%14)/5)+'s';});});
+    if(!v)el('text',{x:cx,y:cy+R+62,'text-anchor':'middle','class':'strong'},gC,'IDENTIDADE · QUALIDADE · FUNIL');
+    if(reduce.matches&&svg.pauseAnimations)svg.pauseAnimations();
+  }
+  var narrow=matchMedia('(max-width:760px)');
+  buildFlow(narrow.matches);
+  narrow.addEventListener('change',function(e){buildFlow(e.matches)});
+
+  /* Funil em miniatura */
+  (function(){
+    var f=document.getElementById('funnel');
+    STAGES.slice(0,7).forEach(function(name,i){
+      var w=170-i*19,y=6+i*20;
+      el('text',{x:0,y:y+10},f,name.charAt(0)+name.slice(1).toLowerCase().replace('ql','QL'));
+      var r=el('rect',{x:195-w/2,y:y,width:w,height:13},f);
+      r.style.animationDelay=(i*0.6)+'s';
+    });
+  })();
+
+  /* Faixa de termos */
+  (function(){
+    var words=['ingestão','qualidade','identidade','perfil mestre','scoring','enriquecimento','segmentação','governança','funil comercial','auditoria'];
+    var h='';for(var r=0;r<4;r++)words.forEach(function(w){h+='<span>'+w+'</span><i>/</i>'});
+    document.getElementById('tick').innerHTML=h;
+  })();
+
+  /* Áreas da plataforma */
+  (function(){
+    var caps=[
+      ['Overview','Visão executiva da base e do funil'],
+      ['Data Sources','Fontes conectadas e o estado de cada uma'],
+      ['Import Center','Arquivos lidos e mapeados com apoio de IA'],
+      ['Data Pipeline','Cada etapa do tratamento, visível'],
+      ['Data Quality','Índice de qualidade por dimensão'],
+      ['Identity Resolution','Duplicados reunidos em um perfil mestre'],
+      ['Enrichment Hub','Dados complementares com origem registrada'],
+      ['Lead Explorer','Busca e visão 360 de cada lead'],
+      ['Intelligence AI','Leitura de bases e classificação do funil'],
+      ['Scoring Studio','Pontuação por regras ajustáveis'],
+      ['Segmentation','Públicos prontos para ativação'],
+      ['Workflows','Rotinas automáticas sobre a base'],
+      ['Data Catalog','Dicionário do modelo canônico'],
+      ['Governance & Privacy','Supressão, titulares e auditoria'],
+      ['Integrations & API','Webhook de entrada e conexões'],
+      ['Monitoring','Saúde das cargas e consumo de IA'],
+      ['Administration','Organizações, membros e papéis']
+    ];
+    var h='';caps.forEach(function(c,i){
+      h+='<div class="cap"><span class="mono">/'+(i<9?'0':'')+(i+1)+'</span><strong>'+c[0].replace('&','&amp;')+'</strong><span class="d">'+c[1]+'</span></div>';});
+    document.getElementById('caps').innerHTML=h;
+  })();
+})();
+</script>
+</body>
+</html>

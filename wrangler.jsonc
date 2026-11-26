@@ -1,0 +1,15 @@
+{
+  // Site institucional da Connext Intelligence: somente arquivos estaticos em Cloudflare Workers
+  "name": "site-connext-intelligence",
+  "compatibility_date": "2026-11-18",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  },
+  // Somente o dominio proprio responde
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "connextintelligence.com", "custom_domain": true }
+  ]
+}
