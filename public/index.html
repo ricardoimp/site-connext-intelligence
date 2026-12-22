@@ -59,6 +59,17 @@ h1,h2,h3{font-family:var(--display);font-weight:500;text-wrap:balance}
 .btn.solid{background:var(--text);color:var(--bg)}
 .btn.solid:hover{background:var(--accent);color:var(--bg)}
 .btn.sm{padding:9px 14px;font-size:13px}
+.access{position:relative}
+.access .btn{background:transparent;color:var(--text);cursor:pointer}
+.access .btn:hover,.access .btn[aria-expanded="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.chev{transition:transform .15s}
+.btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.submenu{position:absolute;right:0;top:calc(100% + 8px);width:min(320px,calc(100vw - 32px));background:var(--surface);border:1px solid var(--text)}
+.submenu a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 16px;font:500 15px/1.3 var(--display)}
+.submenu a+a{border-top:1px solid var(--line)}
+.submenu a:hover,.submenu a:focus-visible{background:var(--bg);color:var(--accent)}
+.submenu a:focus-visible{outline-offset:-2px}
+.submenu small{display:block;margin-top:3px;font:400 11.5px/1.4 var(--mono);color:var(--muted)}
 
 /* Herói */
 .hero{position:relative;border-bottom:1px solid var(--line);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:48px 48px}
@@ -212,7 +223,7 @@ footer .wrap{padding-top:40px;padding-bottom:32px}
   .flowhead{display:none}
   .steps,.caps,.gov,.bigcta{grid-template-columns:minmax(0,1fr)}
   .bigcta a+a{border-left:0;border-top:1px solid var(--text)}
-  .nav .btn span{display:none}
+  .access .full{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none !important;transition:none !important}
@@ -232,7 +243,13 @@ footer .wrap{padding-top:40px;padding-bottom:32px}
       <a href="#governanca">Governança</a>
       <a href="#contato">Contato</a>
     </div>
-    <a class="btn sm" href="https://plataforma.connextintelligence.com">Acessar <span>plataforma</span> ↗</a>
+    <div class="access" id="access">
+      <button class="btn sm" id="access-btn" type="button" aria-expanded="false" aria-controls="access-menu"><span class="lbl">Acessar<span class="full"> plataforma</span></span><svg class="chev" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <div class="submenu" id="access-menu" hidden>
+        <a href="https://plataforma.connextintelligence.com/" target="_blank" rel="noopener"><span>Connext Data Intelligence<small>plataforma.connextintelligence.com</small></span><span aria-hidden="true">↗</span></a>
+        <a href="https://odd.connextintelligence.com/" target="_blank" rel="noopener"><span>Connext ODD<small>odd.connextintelligence.com</small></span><span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
   </div>
 </nav>
 
@@ -517,6 +534,17 @@ footer .wrap{padding-top:40px;padding-bottom:32px}
     var h='';caps.forEach(function(c,i){
       h+='<div class="cap"><span class="mono">/'+(i<9?'0':'')+(i+1)+'</span><strong>'+c[0].replace('&','&amp;')+'</strong><span class="d">'+c[1]+'</span></div>';});
     document.getElementById('caps').innerHTML=h;
+  })();
+
+  /* Submenu de acesso às plataformas */
+  (function(){
+    var box=document.getElementById('access'),b=document.getElementById('access-btn'),m=document.getElementById('access-menu');
+    function set(open){m.hidden=!open;b.setAttribute('aria-expanded',open)}
+    b.addEventListener('click',function(){set(m.hidden)});
+    m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+    document.addEventListener('click',function(e){if(!box.contains(e.target))set(false)});
+    box.addEventListener('focusout',function(e){if(e.relatedTarget&&!box.contains(e.relatedTarget))set(false)});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});
   })();
 })();
 </script>
