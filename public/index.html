@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Connext Intelligence</title>
-<meta name="description" content="Software de inteligência de dados comerciais. A Connext Intelligence Platform unifica, enriquece e qualifica bases de leads com IA auditável.">
+<meta name="description" content="Software de inteligência de dados comerciais. O Connext Data Intelligence unifica, enriquece e qualifica bases de leads com IA auditável.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -126,19 +126,21 @@ section{border-bottom:1px solid var(--line)}
 .sechead p{margin-top:16px;color:var(--muted);max-width:60ch}
 
 /* Produto */
-.product{grid-column:1/13;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;margin-top:clamp(28px,4vw,56px);border-top:1px solid var(--text);padding-top:20px}
-.product .idx{grid-column:1/4}
-.product .body{grid-column:4/9}
-.product h3{font-size:clamp(26px,3vw,44px);letter-spacing:-.02em;line-height:1.05}
-.product .body p{margin-top:14px;color:var(--muted);max-width:52ch}
-.product .body .btn{margin-top:22px}
-.product .facts{grid-column:9/13;display:flex;flex-direction:column}
-.product .facts div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
-.product .facts div:first-child{border-top:1px solid var(--line)}
-.product .facts span:last-child{text-align:right}
-.status{display:inline-flex;align-items:center;gap:8px}
-.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--s3);animation:hot 2.4s ease-in-out infinite}
-.next{grid-column:1/13;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;margin-top:8px}
+.lead.soft{margin:0;font-size:clamp(21px,2.3vw,34px);line-height:1.25;letter-spacing:-.015em;max-width:44ch;text-wrap:pretty}
+.products{grid-column:1/13;margin-top:clamp(28px,5vw,72px);border-bottom:1px solid var(--line)}
+.product{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;border-top:1px solid var(--line);padding:22px 0 26px;min-height:clamp(260px,24vw,350px)}
+.product .desc{grid-column:1/4;display:flex;flex-direction:column}
+.product .desc p{font-size:18px;line-height:1.3;text-wrap:balance}
+.product .desc .more{margin-top:12px;font-size:14.5px;line-height:1.5;color:var(--muted);text-wrap:pretty}
+.product .desc .mono{margin-top:auto;padding-top:24px}
+.glyph{grid-column:4/6;width:100%;max-width:150px;height:auto;align-self:start;fill:var(--line);transition:fill .25s}
+.product h3{grid-column:6/13;align-self:center;padding-right:40px;font-size:clamp(44px,7.4vw,112px);line-height:.92;letter-spacing:-.045em}
+.product h3.xl{font-size:clamp(72px,13vw,196px);line-height:.86}
+.product h3 small{display:block;margin-bottom:.5em;font:500 clamp(18px,1.8vw,26px)/1 var(--display);letter-spacing:-.01em;color:var(--muted)}
+.product .go{position:absolute;right:0;top:20px;font-size:22px;line-height:1;color:var(--muted);transition:color .2s,transform .2s}
+.product:hover .glyph,.product:focus-visible .glyph{fill:var(--accent)}
+.product:hover .go,.product:focus-visible .go{color:var(--accent);transform:translate(3px,-3px)}
+.glyph .g{animation:hot 4.2s ease-in-out infinite}.glyph .g2{animation-delay:-1.4s}.glyph .g3{animation-delay:-2.8s}
 
 /* Como funciona */
 .steps{grid-column:1/13;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(28px,4vw,56px);border-top:1px solid var(--line);border-left:1px solid var(--line)}
@@ -199,11 +201,11 @@ section{border-bottom:1px solid var(--line)}
 
 /* Chamada final e rodapé */
 .final h2{font-size:clamp(34px,6vw,88px);line-height:1;letter-spacing:-.035em;max-width:16ch}
-.bigcta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:clamp(28px,4vw,56px);border:1px solid var(--text)}
+.bigcta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(28px,4vw,56px);border:1px solid var(--text)}
 .bigcta a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:clamp(20px,3vw,36px);font:500 clamp(20px,2.4vw,34px)/1.1 var(--display);letter-spacing:-.01em;transition:background .15s,color .15s}
 .bigcta a+a{border-left:1px solid var(--text)}
 .bigcta a:hover{background:var(--text);color:var(--bg)}
-.bigcta small{display:block;margin-top:8px;font:400 13px var(--mono);letter-spacing:.02em;color:var(--muted)}
+.bigcta small{display:block;overflow-wrap:anywhere;margin-top:8px;font:400 13px var(--mono);letter-spacing:.02em;color:var(--muted)}
 footer .wrap{padding-top:40px;padding-bottom:32px}
 .fcols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px}
 .fcols h4{margin:0 0 12px}
@@ -213,11 +215,17 @@ footer .wrap{padding-top:40px;padding-bottom:32px}
 
 @media (max-width:980px){
   .links{display:none}
-  .herometa p,.herometa .cta,.eyebrow,.lead,.sechead,.product .idx,.product .body,.product .facts,.conn,.gov,.record{grid-column:1/13}
+  .herometa p,.herometa .cta,.eyebrow,.lead,.sechead,.conn,.gov,.record{grid-column:1/13}
   .herometa .cta{justify-content:flex-start}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
   .caps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .product{min-height:0}
+  .product .desc{grid-column:1/9;grid-row:2}
+  .glyph{grid-column:9/13;grid-row:2;justify-self:end;max-width:110px}
+  .product h3{grid-column:1/13;grid-row:1;margin-bottom:8px}
   .fcols{grid-template-columns:1fr 1fr}
+  .bigcta{grid-template-columns:minmax(0,1fr)}
+  .bigcta a+a{border-left:0;border-top:1px solid var(--text)}
 }
 @media (max-width:600px){
   .flowhead{display:none}
@@ -282,23 +290,35 @@ footer .wrap{padding-top:40px;padding-bottom:32px}
 <section id="software">
   <div class="wrap sec grid">
     <div class="eyebrow mono"><b>/1.0</b>Nosso software</div>
-    <div class="sechead"><h2>Um produto em operação. Uma base para os próximos.</h2></div>
-    <article class="product">
-      <div class="idx mono">/1.1</div>
-      <div class="body">
-        <h3>Connext Intelligence Platform</h3>
-        <p>Plataforma multiempresa de ingestão, unificação, enriquecimento e qualificação de leads B2B e B2C. Uma única área de trabalho para a base inteira, do arquivo bruto ao lead pronto para o time comercial.</p>
-        <a class="btn solid" href="https://plataforma.connextintelligence.com">Acessar a plataforma ↗</a>
-      </div>
-      <div class="facts">
-        <div><span class="mono">Estado</span><span class="status">Em produção</span></div>
-        <div><span class="mono">Público</span><span>B2B e B2C</span></div>
-        <div><span class="mono">Modelo</span><span>Multiempresa</span></div>
-        <div><span class="mono">Entrada</span><span>Arquivos, API, CRM, SQL</span></div>
-        <div><span class="mono">Acesso</span><span>Restrito a usuários autorizados</span></div>
-      </div>
-    </article>
-    <div class="next mono"><span>/1.2</span><span>Próximos produtos em desenvolvimento</span></div>
+    <h2 class="lead soft">Nossos softwares auxiliam decisões em tempo real e análise de negócio, detectam irregularidades em processos, normalizam, higienizam e enriquecem dados, orientados por IA, e ajudam a governar empresas críticas governamentais e comerciais, fortalecendo a visão e gestão do seu negócio.</h2>
+    <div class="products">
+      <a class="product" href="https://plataforma.connextintelligence.com/" target="_blank" rel="noopener">
+        <div class="desc">
+          <p>Reúne planilhas, CRMs e bancos em um perfil único por pessoa e por empresa.</p>
+          <p class="more">Normaliza, higieniza e enriquece cada registro, elimina duplicidades, mede a qualidade e classifica os leads no funil com IA, sempre com a origem do dado à vista.</p>
+          <span class="mono">/1.1</span>
+        </div>
+        <svg class="glyph" viewBox="0 0 120 120" aria-hidden="true">
+          <rect class="g g1" x="0" y="0" width="28" height="28"/><rect class="g g2" x="0" y="46" width="28" height="28"/><rect class="g g3" x="0" y="92" width="28" height="28"/>
+          <path d="M40 0h16l24 32h40v56H80l-24 32H40V92l16-18V46L40 28z"/>
+        </svg>
+        <h3><small>Connext</small>Data Intelligence</h3>
+        <span class="go" aria-hidden="true">↗</span>
+      </a>
+      <a class="product" href="https://odd.connextintelligence.com/" target="_blank" rel="noopener">
+        <div class="desc">
+          <p>Mostra gasto, economia e riscos da empresa em uma visão completa.</p>
+          <p class="more">Uma visão de mercado para enxergar para onde vai o dinheiro, onde é possível economizar e quais riscos pedem atenção antes da decisão.</p>
+          <span class="mono">/1.2</span>
+        </div>
+        <svg class="glyph" viewBox="0 0 120 120" aria-hidden="true">
+          <path fill-rule="evenodd" d="M54 0v26a34 34 0 1 0 40 40h26A60 60 0 1 1 54 0z"/>
+          <path class="g g2" d="M66 0a60 60 0 0 1 54 54H66z"/>
+        </svg>
+        <h3 class="xl"><small>Connext</small>ODD</h3>
+        <span class="go" aria-hidden="true">↗</span>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -362,7 +382,7 @@ footer .wrap{padding-top:40px;padding-bottom:32px}
 <section id="capacidades">
   <div class="wrap sec grid">
     <div class="eyebrow mono"><b>/3.0</b>Capacidades</div>
-    <div class="sechead"><h2>Tudo o que a base precisa, em um só lugar.</h2><p>As áreas da Connext Intelligence Platform cobrem o ciclo completo do dado comercial.</p></div>
+    <div class="sechead"><h2>Tudo o que a base precisa, em um só lugar.</h2><p>As áreas do Connext Data Intelligence cobrem o ciclo completo do dado comercial.</p></div>
     <div class="caps" id="caps"></div>
   </div>
 </section>
@@ -408,7 +428,8 @@ footer .wrap{padding-top:40px;padding-bottom:32px}
     <h2>Sua base já tem as respostas. Falta lê-las.</h2>
     <div class="bigcta">
       <a href="mailto:contato@connextintelligence.com?subject=Demonstra%C3%A7%C3%A3o%20Connext%20Intelligence"><span>Solicitar demonstração<small>contato@connextintelligence.com</small></span><span aria-hidden="true">→</span></a>
-      <a href="https://plataforma.connextintelligence.com"><span>Acessar a plataforma<small>plataforma.connextintelligence.com</small></span><span aria-hidden="true">↗</span></a>
+      <a href="https://plataforma.connextintelligence.com/" target="_blank" rel="noopener"><span>Data Intelligence<small>plataforma.connextintelligence.com</small></span><span aria-hidden="true">↗</span></a>
+      <a href="https://odd.connextintelligence.com/" target="_blank" rel="noopener"><span>ODD<small>odd.connextintelligence.com</small></span><span aria-hidden="true">↗</span></a>
     </div>
   </div>
 </section>
@@ -420,9 +441,9 @@ footer .wrap{padding-top:40px;padding-bottom:32px}
         <a class="brand" href="#topo" style="padding:0"><span class="logo"></span><span><b style="color:var(--text)">CONNEXT</b><small>INTELLIGENCE</small></span></a>
         <p style="margin-top:14px;max-width:34ch">Software de inteligência de dados comerciais. São Paulo, Brasil.</p>
       </div>
-      <div><h4 class="mono">Software</h4><a href="#software">Connext Intelligence Platform</a><a href="#como-funciona">Como funciona</a><a href="#capacidades">Capacidades</a></div>
+      <div><h4 class="mono">Software</h4><a href="#software">Connext Data Intelligence</a><a href="#software">Connext ODD</a><a href="#como-funciona">Como funciona</a><a href="#capacidades">Capacidades</a></div>
       <div><h4 class="mono">Confiança</h4><a href="#governanca">Conexões</a><a href="#governanca">Governança e privacidade</a><a href="#governanca">IA auditável</a></div>
-      <div><h4 class="mono">Empresa</h4><a href="#contato">Contato</a><a href="https://plataforma.connextintelligence.com">Acesso de clientes ↗</a></div>
+      <div><h4 class="mono">Empresa</h4><a href="#contato">Contato</a><a href="https://plataforma.connextintelligence.com/" target="_blank" rel="noopener">Acessar Data Intelligence ↗</a><a href="https://odd.connextintelligence.com/" target="_blank" rel="noopener">Acessar ODD ↗</a></div>
     </div>
     <div class="legal mono"><span>© 2026 Connext Intelligence</span><span>Todos os direitos reservados</span></div>
   </div>
